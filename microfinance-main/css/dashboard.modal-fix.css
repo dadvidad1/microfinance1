@@ -1,0 +1,29 @@
+/* Modal centering / visibility overrides for generic modal */
+#genericModalOverlay {
+  display: none;               /* hidden by default */
+  align-items: center;         /* center vertically */
+  justify-content: center;     /* center horizontally */
+  position: fixed;
+  inset: 0;
+  z-index: 1200;               /* above other UI */
+  background: rgba(0,0,0,0.55);/* fallback if otp-overlay styles differ */
+}
+
+#genericModalOverlay.active {
+  display: flex;               /* show and center when active */
+  animation: none;
+}
+
+#genericModal {
+  width: 100%;
+  max-width: 720px;            /* modal max width */
+  margin: 0 16px;
+  border-radius: 12px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+  transform: translateY(0);    /* ensure no unexpected translation */
+}
+
+/* Ensure close button is on top */
+#genericModalClose {
+  z-index: 1301;
+}
